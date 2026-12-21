@@ -35,9 +35,10 @@ alias uva="uv add"
 alias uvf="uv run ruff check . --fix && uv run ruff format ."
 
 # jj
+# opens in the browser, exits 30s after the last tab closes
 function hgw() {
-    local target="${1:-}"
-    jj show --git --no-pager $target | diff2html -i stdin --style side
+    jj root >/dev/null || return
+    lightjj --auto-shutdown 30s "$@" >/dev/null 2>&1 &!
 }
 
 # github

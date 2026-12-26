@@ -66,6 +66,29 @@ Builds expire 90 days after their build date (`soloist --version`), then the
 service stops with exit code 10 until you update. `soloist ctl status` checks it.
 Don't track `~/.local/share/soloist`, it holds the API key and session.
 
+Vocalinux (desktop only): voice dictation, hold Right Alt to talk. The config and
+autostart entry are tracked, the app isn't.
+```
+curl -fsSL https://raw.githubusercontent.com/VocaHQ/vocalinux/main/install.sh -o /tmp/vl.sh
+less /tmp/vl.sh && bash /tmp/vl.sh
+
+# the installer may overwrite the tracked files, so check
+dot diff ~/.config/vocalinux ~/.config/autostart
+
+# start it now (autostart does the same at login)
+GDK_BACKEND=x11 vocalinux
+```
+`GDK_BACKEND=x11` keeps the recording orb above other windows on GNOME Wayland.
+Toggling autostart in the Vocalinux settings rewrites the entry without it;
+restore with `dot checkout ~/.config/autostart/vocalinux.desktop`. The path in
+the entry is hardcoded to `/home/maximk`.
+
+xremap makes Right Shift Caps Lock and leaves Right Alt free for Vocalinux. After
+editing its config: `systemctl --user restart xremap`.
+
+`~/.config/vocalinux/config.json` can hold API keys and passwords in plain text,
+so check `dot diff` before committing it.
+
 ## Dependencies
 `~/scripts/deps.sh` checks everything the configs rely on and exits non-zero if
 something required is missing. `--install` fetches what doesn't need root into

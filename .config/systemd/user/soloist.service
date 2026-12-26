@@ -1,0 +1,11 @@
+[Unit]
+Description=Spotify Soloist
+
+[Service]
+ExecStart=%h/.local/bin/soloist -n laptop --ws 127.0.0.1:0 --cache-size 1000
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=10
+
+[Install]
+WantedBy=default.target

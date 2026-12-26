@@ -45,6 +45,27 @@ dconf load /org/gnome/settings-daemon/plugins/media-keys/ < media-keys.ini
 dconf load /org/gnome/settings-daemon/plugins/color/ < night-light.ini
 ```
 
+Spotify Soloist (desktop only): headless Spotify Connect player, pick `laptop` in
+the Spotify app's device list. The service file is tracked, the binary isn't.
+```
+# install, or update
+d=$(mktemp -d) &&
+curl -fL -o "$d/s.tgz" https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz &&
+tar -xzf "$d/s.tgz" -C "$d" &&
+install -m 755 "$(find "$d" -name soloist -type f | head -1)" ~/.local/bin/soloist
+
+# first time only: key from https://developer.spotify.com/dashboard/soloist (needs Premium)
+soloist setup-api-key
+systemctl --user daemon-reload
+systemctl --user enable --now soloist
+
+# after an update
+systemctl --user restart soloist
+```
+Builds expire 90 days after their build date (`soloist --version`), then the
+service stops with exit code 10 until you update. `soloist ctl status` checks it.
+Don't track `~/.local/share/soloist`, it holds the API key and session.
+
 ## Dependencies
 `~/scripts/deps.sh` checks everything the configs rely on and exits non-zero if
 something required is missing. `--install` fetches what doesn't need root into

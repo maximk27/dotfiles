@@ -43,4 +43,4 @@ size = 12
 glyph_offset.x = 0
 glyph_offset.y = 0
 
-# colors: themes/solarized-{light,dark}.toml, copied to theme.toml by `theme-mode`
+# colors: themes/solarized-gruvbox-{light,dark}.toml, copied to theme.toml by `theme-mode`

@@ -23,4 +23,7 @@ program = "meld"
 merge-args = ["$left", "$base", "$right", "-o", "$output"]
 merge-tool-edits-conflict-markers = false
 
+[remotes.origin]
+auto-track-created-bookmarks = "*"
+
 
